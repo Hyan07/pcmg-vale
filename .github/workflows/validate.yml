@@ -1,0 +1,17 @@
+name: Validar aplicação
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Versões
+        run: php -v && node -v
+      - name: Sintaxe PHP
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Sintaxe JavaScript
+        run: node --check assets/app.js
+      - name: Teste de integração
+        run: php tests/smoke.php
